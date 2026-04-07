@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados</title>
+</head>
+<body>
+
+    <h1>Resultados da votação</h1>
+
+    <div id="resultados"></div>
+
+    <br><br>
+
+    <!-- 🔙 VOLTAR -->
+    <a href="index.html">⬅ Voltar para votação</a>
+
+    <script>
+        function exibirResultados() {
+            let votosStorage = JSON.parse(localStorage.getItem('votos')) || [];
+            let resultados = {};
+
+            votosStorage.forEach((voto) => {
+                if(voto.voto !== 'branco') {
+                    if(resultados[voto.voto]) {
+                        resultados[voto.voto]++;
+                    } else {
+                        resultados[voto.voto] = 1;
+                    }
+                }
+            });
+
+            let html = '';
+
+            if(Object.keys(resultados).length === 0){
+                html = '<p>Nenhum voto registrado</p>';
+            } else {
+                Object.keys(resultados).forEach((voto) => {
+                    html += `<p>Candidato ${voto}: ${resultados[voto]} votos</p>`;
+                });
+            }
+
+            document.getElementById('resultados').innerHTML = html;
+        }
+
+        exibirResultados();
+    </script>
+
+</body>
+</html>
